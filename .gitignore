@@ -31,3 +31,5 @@ __pycache__
 typings
 .pytest_cache
 .envrc
+
+/.quarto/
