@@ -50,7 +50,7 @@ Liverpool, United Kingdom_
 
 This project identifies the time-weighted distance required to travel by road between every postcode in Great Britain and a selection of health related points of interest. A ranked combination of these drive-times is used to create the AHAH index.
 
-Access is defined through the average time-weighted road network distance for each postcode within each LSOA to the nearest point of interest of a particular type. For this, the road highways network and road speed estimates provided through [Ordnance Survey](https://www.ordnancesurvey.co.uk/business-government/products/mastermap-highways) was used, alongside the [ONS Postcode Directory for May 2020](https://data.gov.uk/dataset/06803af0-6054-410a-822a-f7ab30bcd8b1/ons-postcode-directory-may-2020), which gives centroids for every postcode in the country.
+Access is defined through the average time-weighted road network distance for each postcode within each LSOA to the nearest point of interest of a particular type. For this, the road highways network and road speed estimates provided through [Ordnance Survey](https://www.ordnancesurvey.co.uk/business-government/products/open-map-roads) was used, alongside the [ONS Postcode Directory for May 2020](https://data.gov.uk/dataset/06803af0-6054-410a-822a-f7ab30bcd8b1/ons-postcode-directory-may-2020), which gives centroids for every postcode in the country.
 
 This is a computationally intense calculation, with the total road network used having 3,816,897 edges, and 3,215,522 nodes. Access to each nearest health related POI was calculated using the _Single Source Shortest Path_ algorithm, for all 1,659,451 postcodes in Great Britain.
 
@@ -87,13 +87,28 @@ The following are not included in the repo but inetgral to the workflow:
 ├── routing_results/    # Intermediate routing results
 ├── valhalla_tiles/     # Valhalla routing tiles directory
 
+
+```bash
+ahah
+├── aggregate_lsoa.py  # aggregate outputs to LSOA level
+├── create_index.py  # use aggregates to create index
+├── get_nhs.py  # retrieve E&W NHS data
+├── os_highways.py  # process OS open roads data
+├── process_air.py  # process air quality data
+├── process_routing.py  # process all POI data
+├── routing.py  # main routing class
+└── common
+    ├── logger.py  # use rich logging
+    └── utils.py  # utility functions
+
 ```
+
 
 
 ## Installation
 
 ### Prerequisites
-=### 1. OS Open road network
+#### 1. OS Open road network `ahah/os_highways.py`
 
 - Speed estimates given to each road, based on `formOfway` and
   `roadClassification`
