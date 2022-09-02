@@ -87,6 +87,9 @@ The following are not included in the repo but inetgral to the workflow:
 ├── routing_results/    # Intermediate routing results
 ├── valhalla_tiles/     # Valhalla routing tiles directory
 
+## Methodology
+
+## Project layout
 
 ```bash
 ahah
@@ -144,6 +147,34 @@ pip install -r requirements.txt
   - Each POI is assigned the postcodes that fall within their KNN, used
     to determine buffer suitability when converted to a graph
 - All processed data written to respective files
+
+#### 3. Combine into index `ahah/create_index.py`
+
+- Combine both processed secure and open data
+- Intermediate variables calculated
+  - All variables ranked
+  - Exponential default calculated for all ranked variables
+  - Percentiles calculated from ranked variables
+- Domains Scores calculated
+  - Domain scores calculated from mean of each domains input variables
+  - Domain scores ranked
+  - Domain percentiles calculated
+  - Exponential transformation calculated for each domain
+- AHAH index calculated from mean of domain exponential transformations
+  - Ranked AHAH index calculated
+  - AHAH percentiles calculated
+
+Exponential default:
+
+$$
+(x-0.5)/len(y)
+$$
+
+Exponential transformation:
+
+$$
+X=-23 ln(1-R(1-exp(-100/23)))
+$$
 
 #### 3. Routing `ahah/routing.py`
 
