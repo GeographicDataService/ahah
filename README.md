@@ -191,7 +191,13 @@ pip install -r requirements.txt
   dataframe of postcodes of which the smallest value for each postcode
   is taken
 
-### 4. Combine into index `ahah/create_index.py`
+### 4. Process air quality data `ahah/process_air.py`
+
+- Create raster of interpolated values from monitoring station points
+  - Exclude points that are _MISSING_
+- Aggregate to LSOA by taking mean values
+
+### 5. Combine into index `ahah/create_index.py`
 
 - Combine both processed secure and open data
 - Intermediate variables calculated
