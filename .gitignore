@@ -17,6 +17,7 @@ data/green_blue/*.parquet
 __pycache__
 __init__.py
 data
+data.old
 temp
 explore
 notebooks
