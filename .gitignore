@@ -28,6 +28,7 @@ cufile.log
 nohup.out
 
 reports/
+scripts/
 
 .old/
 
