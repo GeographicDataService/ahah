@@ -49,7 +49,7 @@ Liverpool, United Kingdom_
 
 This project identifies the time-weighted distance required to travel by road between every postcode in Great Britain and a selection of health related points of interest. A ranked combination of these drive-times is used to create the AHAH index.
 
-Access is defined through the average time-weighted road network distance for each postcode within each LSOA to the nearest point of interest of a particular type. For this, the road highways network and road speed estimates provided through [Ordnance Survey](https://www.ordnancesurvey.co.uk/business-government/products/open-map-roads) was used, alongside the [OWNS Postcode Directory for May 2020](https://data.gov.uk/dataset/06803af0-6054-410a-822a-f7ab30bcd8b1/ons-postcode-directory-may-2020), which gives centroids for every postcode in the country.
+Access is defined through the average time-weighted road network distance for each postcode within each LSOA to the nearest point of interest of a particular type. For this, the road highways network and road speed estimates provided through [Ordnance Survey](https://www.ordnancesurvey.co.uk/business-government/products/open-map-roads) was used, alongside the [ONS Postcode Directory](https://geoportal.statistics.gov.uk/search?q=PRD_ONSPD&sort=Date%20Created%7Ccreated%7Cdesc), which gives centroids for every postcode in the country.
 
 This is a computationally intense calculation, with the total road network used having ~3.8 million edges, and \~3.2million nodes. Access to each nearest health related POI was calculated using the _Multi Source Shortest Path_ algorithm, for all ~1.7 million postcodes in Great Britain.
 
@@ -94,26 +94,19 @@ The following are not included in the repo but inetgral to the workflow:
 ahah
 ├── aggregate_lsoa.py  # aggregate outputs to LSOA level
 ├── create_index.py  # use aggregates to create index
-├── get_nhs.py  # retrieve NHS data
 ├── os_highways.py  # process OS open roads data
-├── process_air.py  # process air quality data
-├── process_routing.py  # process all POI data
-├── routing.py  # main routing class
+├── air_lsoa.py  # process air quality data
+├── preprocess.py  # process all POI data
+├── routing.py  # main routing script
 └── common
-    ├── logger.py  # use rich logging
     └── utils.py  # utility functions
 
 ```
 
 
+Accessibility measures were created using the `networkx` Python library in conjunction with the OS Open Road network. Unlike similar routing software like Routino, which uses Open Street Map data, the OS Open Road Network provides more accurate road speed estimates for UK roads.
 
-## Installation
-
-### Prerequisites
-#### 1. OS Open road network `ahah/os_highways.py`
-Accessibility measures were created using the `cugraph` GPU accelerated Python library for parallel processing of graph networks, in conjunction with the OS Open Road network. Unlike Routino, which uses Open Street Map data, the OS Open Road Network provides more accurate road speed estimates for UK roads.
-
-In this study, we measured the network distance (travel time) between the centroid of each active postcode in Great Britain to the coordinates of each unique health asset (e.g. GP practice). Measured network distances for each indicator for postcodes were aggregated to the LSOA level, providing average network distance for each indicator (as a measure of accessibility). All other indicators were also summarised for LSOAs. The indicators within each domain were standardised by ranking and transformed to the standard normal distribution. The direction of each variable was dictated by the literature (e.g. accessibility to fast food outlets were identified as health negating, wheras accessibility to GP practices was health promoting).
+In this study, we measured the network distance (driving travel time) between the centroid of each active postcode in Great Britain to the coordinates of each unique health asset (e.g. GP practice). Measured network distances for each indicator for postcodes were aggregated to the LSOA level, providing average network distance for each indicator (as a measure of accessibility). All other indicators were also summarised for LSOAs. The indicators within each domain were standardised by ranking and transformed to the standard normal distribution. The direction of each variable was dictated by the literature (e.g. accessibility to fast food outlets were identified as health negating, whereas accessibility to GP practices was health promoting).
 
 To calculate our overall index (and domain specific values), we followed the methodology of the 2015 IMD. For each domain, we ranked each domain $R$ and any LSOA scaled to the range $[0,1]$. $R=1/N$ for the most 'health promoting' LSOA and $R=N/N$ for the least promoting, where $N$ is the number of LSOAs in Great Britain. Exponential transformation of the ranked domainscores was then applied to LSOA values to reduce ‘cancellation effects’. So, for example, high levels of accessibility in one domainare not completely cancelled out by low levels of accessibility in a different domain. The exponential  transformation  applied also puts  more  emphasis  on  the LSOAs  at  theend  of  the health demoting side of the distribution and so facilitates identification of the neighbourhoods with the worsthealth promoting aspects. The exponential transformed indicator score $X$ is given by:
 
@@ -131,22 +124,13 @@ The main domains across our  indicators: retail  services,  health  services, ph
 
 </div>
 
-## Scripts
+## Methods
 
-### 1. Process road network `ahah/os_highways.py`
+Preprocessing of the OS Open Road network is performed within the [UKRoutes](https://github.com/cjber/ukroutes) Python library. The main `Route` class is defined by this library; using the `multi_source_dijkstra_path_length` function from NetworkX.
 
-- Speed estimates given to each road, based on `formOfway` and
-  `roadClassification`
-- Time-weighted distance calculated using length of edge and speed
-  estimate
-- Node ID converted to sequential integers and saved with edges as
-  parquet files
+Please see the [UKRoutes methods](https://github.com/cjber/ukroutes?tab=readme-ov-file#routing-methodology) for more information.
 
-### 2. Process Data `ahah/process_routing.py`
-
-- Python 3.10+
-- Docker (for Valhalla routing cluster)
-- ~6GB disk space for UK routing tiles - there will be a new root directory generated called 'valhalla_tiles'
+### 2. Process Data `ahah/preprocess.py`
 
 ### Setup
 
@@ -159,36 +143,13 @@ cd ahah-v5
 pip install -r requirements.txt
 ```
 - Clean raw data
-- Find the nearest road node to each postcode and point of interest
-  using GPU accelerated K Means Clustering
-- Determine minimum buffer distance to use for each point of interest
-  - Distances returned for nearest 10 points of interest to each
-    postcode using K Means
-  - For each unique POI the maximum distance to associated postcodes is
-    taken and saved as a buffer for this POI
-  - Each POI is assigned the postcodes that fall within their KNN, used
-    to determine buffer suitability when converted to a graph
-- All processed data written to respective files
+- Save to parquet files
 
 ### 3. Routing `ahah/routing.py`
 
-> The routing stage of this project primarily makes use of the RAPIDS
-> `cugraph` library. This stage iterates sequentially over each POI of a
-> certain type and finds routes to every postcode within a certain
-> buffer.
-
-- Iterate over POI of a certain type
-- Create `cuspatial.Graph()` with subset of road nodes using
-  `cuspatial.points_in_spatial_window` with buffer
-- Run _single-source shortest path_ from POI to each node in the sub
-  graph
-  - `cugraph.sssp` takes into account `weights`, which in this case are
-    the `time-weighted` distance of each connection between nodes as
-    reported by OSM.
-- `SSSP` distances subset to return only nodes associated with
-  postcodes, these distances are added iteratively to a complete
-  dataframe of postcodes of which the smallest value for each postcode
-  is taken
+- Iterate over every processed Parquet file in the `data/processed` directory 
+- Use `Route` class from `UKRoutes` to route from POIs to postcodes
+- Write to `data/out` directory
 
 ### 4. Process air quality data `ahah/process_air.py`
 
