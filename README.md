@@ -409,3 +409,10 @@ If you use this code or the AHAH index, please cite:
 - [Postcodes](https://geoportal.statistics.gov.uk/datasets/ons-postcode-directory-february-2022/about)
 - [LSOA
   Polygons](https://borders.ukdataservice.ac.uk/easy_download_data.html?data=England_lsoa_2011)
+See [DATA.md](reports/DATA.md) for current data sources.
+
+## Project Versions
+
+- **AHAH v3**: The code for the previous version can be found under [v3 Release](https://github.com/ESRC-CDRC/ahah/releases/tag/v3).
+- **AHAH v4**: The current codebase represents AHAH v4. This is the latest version, which you can find [here](https://github.com/ESRC-CDRC/ahah/releases/tag/v4).
+
