@@ -11,5 +11,5 @@ data/results
 /*.tar
 /valhalla.json
 /valhalla.json.backup
-
+/valhalla_cluster
 
