@@ -1,0 +1,15 @@
+valhalla_tiles
+data/retail
+data/*.csv
+data/results
+/admin_data
+/venv
+/*.yml
+/duplicateways.txt
+/file_hashes.txt
+/*.pbf
+/*.tar
+/valhalla.json
+/valhalla.json.backup
+
+
