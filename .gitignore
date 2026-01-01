@@ -1,7 +1,8 @@
 valhalla_tiles
 data/retail
-data/*.csv
-data/results
+data/raw_data/
+data/routing_results
+data/green_blue/*.parquet
 /admin_data
 /venv
 /*.yml
@@ -12,4 +13,4 @@ data/results
 /valhalla.json
 /valhalla.json.backup
 /valhalla_cluster
-
+.DS_Store
