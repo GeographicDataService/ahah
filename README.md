@@ -27,10 +27,10 @@ The index combines four domains:
 ├── AHAH_Routing_Cluster_Setup.ipynb  # Valhalla cluster configuration
 ├── AHAH_Access_Calculations.ipynb    # Accessibility metric generation
 ├── AHAH_Build_Indicator.ipynb   # Final index construction
-├── vegetation_index.ipynb      # NDVI greenspace extraction via GEE for Greenspace Indicators (Not Core AHAH, [Supplementary Indicators](https://data.geods.ac.uk/dataset/small-area-uk-vegetation-indices))
 ├── requirements.txt
 └── README.md
 ```
+Additionally - ```vegetation_index.ipynb``` creates NDVI greenspace via GEE. These outputs are integrated into AHAH and also our Greenspace [Supplementary Indicators](https://data.geods.ac.uk/dataset/small-area-uk-vegetation-indices)).
 
 ### Repo Data Directory Structure
 
