@@ -12,9 +12,9 @@ The AHAH index quantifies spatial accessibility to health-promoting and health-d
 
 The index combines four domains:
 - **Health Services** — GP surgeries, pharmacies, hospitals, dentists, leisure centres
-- **Green/Blue Space** — Greenspace (NDVI), green and blues pace accessibility
+- **Green/Blue Space** — Greenspace (Passive / NDVI), green and bluespace accessibility
 - **Air Quality** — NO₂, PM₁₀, SO₂ concentrations
-- **Retail Hazards** — Fast food outlets, gambling venues, pubs/bars, tobacco retailers
+- **Retail Hazards** — Fast food outlets, gambling venues, pubs/bars, vape / tobacco retailers
 
 ## Repository Structure
 
@@ -27,7 +27,7 @@ The index combines four domains:
 ├── AHAH_Routing_Cluster_Setup.ipynb  # Valhalla cluster configuration
 ├── AHAH_Access_Calculations.ipynb    # Accessibility metric generation
 ├── AHAH_Build_Indicator.ipynb   # Final index construction
-├── vegetation_index.ipynb      # NDVI greenspace extraction via GEE for Greenspace Indicators (Not Core AHAH, Supplementary Indicators)
+├── vegetation_index.ipynb      # NDVI greenspace extraction via GEE for Greenspace Indicators (Not Core AHAH, [Supplementary Indicators](https://data.geods.ac.uk/dataset/small-area-uk-vegetation-indices))
 ├── requirements.txt
 └── README.md
 ```
@@ -242,7 +242,8 @@ The final dataset includes:
 | Health | Hospitals | NHS Digital / NHS Scotland |
 | Health | Dentists | NHS Digital |
 | Health | Leisure centres | OpenStreetMap |
-| Green/Blue | Greenspace (NDVI) | Sentinel-2 via Google Earth Engine |
+| Green/Blue | Greenspace (Ambient) | Sentinel-2 via Google Earth Engine |
+| Green/Blue | Greenspace (Active) | Ordnance Survey Greenspace |
 | Green/Blue | Bluespace | OpenStreetMap |
 | Environment | NO₂, PM₁₀, SO₂ | DEFRA air quality surfaces |
 | Retail | Fast food | OpenStreetMap |
@@ -254,7 +255,7 @@ The final dataset includes:
 
 If you use this code or the AHAH index, please cite:
 
-> ?????????????????????
+> Daras, K., Green, M.A., Davies, A. et al. Open data on health-related neighbourhood features in Great Britain. Sci Data 6, 107 (2019). (Note this is for v1 which used a different methodology.)
 
 ## Acknowledgements
 
